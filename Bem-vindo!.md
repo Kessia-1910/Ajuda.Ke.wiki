@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo ao Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            transition: 0.5s;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+        input {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        button {
+            background: #ff416c;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff4b2b;
+        }
+        .mode-switch {
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mode-switch" onclick="switchMode()">🌙</div>
+    
+    <div class="container">
+        <h2>Bem-vindo</h2>
+        <input type="text" id="username" placeholder="Usuário">
+        <input type="password" id="password" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <div class="container">
+        <h2>Cadastre-se</h2>
+        <input type="text" id="newUser" placeholder="Usuário">
+        <input type="password" id="newPass" placeholder="Senha">
+        <button onclick="register()">Cadastrar</button>
+    </div>
+
+    <script>
+        let users = {}; // Simples armazenamento de usuários (não persistente)
+
+        function register() {
+            let newUser = document.getElementById("newUser").value;
+            let newPass = document.getElementById("newPass").value;
+
+            if (newUser && newPass) {
+                users[newUser] = newPass;
+                alert("Usuário cadastrado com sucesso!");
+            } else {
+                alert("Preencha todos os campos!");
+            }
+        }
+
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            
+            if (users
